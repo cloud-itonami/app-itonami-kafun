@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-kafun
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kafunpollenremediation.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-kafun")
+  (:iri-base "https://itonami.cloud/ns/kafun-pollen-remediation#")
+
+  (class :kafun-pollen-remediation/PollenStand
+    (:extends [:kotoba/Resource])
+    (:implements [:kafun-pollen-remediation/DomainGovernedArtifact])
+    (:primary-key :kafun-pollen-remediation/standId)
+    (:required [:kafun-pollen-remediation/standId :kafun-pollen-remediation/standName :kafun-pollen-remediation/pollenBurdenIndex :kafun-pollen-remediation/areaHectares :kafun-pollen-remediation/dominantSpecies :kafun-pollen-remediation/lastAssessedAt :kafun-pollen-remediation/aggregateId])
+    (:invariant "pollenBurdenIndex must be non-negative and bounded within the regional index range.")
+    (:meaning "Computes the aggregate pollen burden index for a stand from regional and local data sources."))
+
+  (class :kafun-pollen-remediation/RemediationRoute
+    (:extends [:kotoba/Resource])
+    (:implements [:kafun-pollen-remediation/DomainGovernedArtifact])
+    (:primary-key :kafun-pollen-remediation/routeId)
+    (:required [:kafun-pollen-remediation/routeId :kafun-pollen-remediation/routeDescription :kafun-pollen-remediation/estimatedDurationDays :kafun-pollen-remediation/priorityScore :kafun-pollen-remediation/standId :kafun-pollen-remediation/runId])
+    (:invariant "No route may include cutting, planting, spraying, or individual health data references.")
+    (:meaning "Generates bounded restoration routes from assessed pollen burden, enforcing the assessment-only constraint."))
+
+  (class :kafun-pollen-remediation/RemediationVerdict
+    (:extends [:kotoba/Resource])
+    (:implements [:kafun-pollen-remediation/DomainGovernedArtifact])
+    (:primary-key :kafun-pollen-remediation/verdictId)
+    (:required [:kafun-pollen-remediation/verdictId :kafun-pollen-remediation/verdictLabel :kafun-pollen-remediation/confidence :kafun-pollen-remediation/rationale :kafun-pollen-remediation/issuedAt :kafun-pollen-remediation/routeId])
+    (:invariant "Every verdict must reference exactly one route and carry a confidence in [0.0, 1.0].")
+    (:meaning "Applies the remediationVerdict lexicon to classify proposed routes as approved, deferred, or rejected."))
+
+  (class :kafun-pollen-remediation/PollenAggregate
+    (:extends [:kotoba/Resource])
+    (:implements [:kafun-pollen-remediation/DomainGovernedArtifact])
+    (:primary-key :kafun-pollen-remediation/aggregateId)
+    (:required [:kafun-pollen-remediation/aggregateId :kafun-pollen-remediation/year :kafun-pollen-remediation/regionalIndex :kafun-pollen-remediation/sourceLabel :kafun-pollen-remediation/compiledAt])
+    (:invariant "Aggregate year must be a valid integer and sourceLabel must match a catalog entry.")
+    (:meaning "Ingests annual pollen aggregate EDN files from data/public-aggregates into the ontology."))
+
+  (class :kafun-pollen-remediation/RemediationMethod
+    (:extends [:kotoba/Resource])
+    (:implements [:kafun-pollen-remediation/DomainGovernedArtifact])
+    (:primary-key :kafun-pollen-remediation/methodId)
+    (:required [:kafun-pollen-remediation/methodId :kafun-pollen-remediation/methodLabel :kafun-pollen-remediation/methodCategory :kafun-pollen-remediation/isAutomated :kafun-pollen-remediation/maxScaleHa :kafun-pollen-remediation/routeId])
+    (:invariant "Status transitions must follow the state machine defined in cells/social_post/state_machine.kotoba.")
+    (:meaning "Manages the state machine of an assessment run from trigger through completion."))
+
+  (class :kafun-pollen-remediation/AssessmentRun
+    (:extends [:kotoba/Resource])
+    (:implements [:kafun-pollen-remediation/DomainGovernedArtifact])
+    (:primary-key :kafun-pollen-remediation/runId)
+    (:required [:kafun-pollen-remediation/runId :kafun-pollen-remediation/triggerTopic :kafun-pollen-remediation/status :kafun-pollen-remediation/startedAt :kafun-pollen-remediation/completedAt :kafun-pollen-remediation/routesGenerated])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A single execution of the kafun remediation pipeline, tracking the run lifecycle from trigger to completion."))
+
+  (relation :kafun-pollen-remediation/standHasRemediationRoute
+    (:from :kafun-pollen-remediation/PollenStand)
+    (:to :kafun-pollen-remediation/RemediationRoute)
+    (:foreign-key :kafun-pollen-remediation/standId))
+
+  (relation :kafun-pollen-remediation/routeHasVerdict
+    (:from :kafun-pollen-remediation/RemediationRoute)
+    (:to :kafun-pollen-remediation/RemediationVerdict)
+    (:foreign-key :kafun-pollen-remediation/routeId))
+
+  (relation :kafun-pollen-remediation/routeUsesMethod
+    (:from :kafun-pollen-remediation/RemediationRoute)
+    (:to :kafun-pollen-remediation/RemediationMethod)
+    (:foreign-key :kafun-pollen-remediation/routeId))
+
+  (relation :kafun-pollen-remediation/aggregateCoversStand
+    (:from :kafun-pollen-remediation/PollenAggregate)
+    (:to :kafun-pollen-remediation/PollenStand)
+    (:foreign-key :kafun-pollen-remediation/aggregateId))
+
+  (relation :kafun-pollen-remediation/runProducedRoute
+    (:from :kafun-pollen-remediation/AssessmentRun)
+    (:to :kafun-pollen-remediation/RemediationRoute)
+    (:foreign-key :kafun-pollen-remediation/runId))
+
+  (action :kafun-pollen-remediation/propose-remediation-route
+    (:target :kafun-pollen-remediation/RemediationRoute)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generate a new bounded restoration route proposal for a pollen stand based on current burden data."))
+
+  (action :kafun-pollen-remediation/issue-remediation-verdict
+    (:target :kafun-pollen-remediation/RemediationVerdict)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record an assessment verdict on a proposed remediation route using the remediationVerdict lexicon."))
+
+  (action :kafun-pollen-remediation/start-assessment-run
+    (:target :kafun-pollen-remediation/AssessmentRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a new assessment run triggered by a KSE topic event."))
+
+  (action :kafun-pollen-remediation/complete-assessment-run
+    (:target :kafun-pollen-remediation/AssessmentRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark an assessment run as complete and record the number of routes generated."))
+
+  (action :kafun-pollen-remediation/register-pollen-aggregate
+    (:target :kafun-pollen-remediation/PollenAggregate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new annual pollen aggregate record from the public-aggregates data source."))
+
+)

@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kafun-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKafun",
+  "ontologySha256": "9195ed3569d1dab5774555b80851db204848ec9ac1065e452584a68464549214",
+  "ontologyMetadataSha256": "477265d00077671c9a4cbdcd324fde48e5b09ef2da4461ebf1323904bb48d1cd",
+  "sdkTreeSha256": "2f3025e6da2f87b246ab4ba4177b78238bc597ade00cbca518f897672af0e392",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "bfa041b2a6f3ecc6b871daebf0ee84e32fe42e660b07f5fcf94c30ff325b8218"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "d9edfc4a6a453020b13b57ae6aa86c49563b9d1d14410fd956dc69204efd5be1"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "824a05dbeaa7edc1eaa778aa51f627198ca4ebd65b4f6f0760294391be8b7174"
+    },
+    {
+      "path": "sdk/ontology/actions/completeAssessmentRun.ts",
+      "sha256": "1094b7b5742e4dae12a2fb3257f0bf8b2540170d49ed4be4dbb4bf20294d9ff5"
+    },
+    {
+      "path": "sdk/ontology/actions/issueRemediationVerdict.ts",
+      "sha256": "8d7c8e16b104bf439aa48f37192050bfc336bd73917bb97b553707c631ec6c45"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeRemediationRoute.ts",
+      "sha256": "a5707f69ef7ceee71f2f9e4badacfa7aa40d61b471c276610585039cda3ba7e2"
+    },
+    {
+      "path": "sdk/ontology/actions/registerPollenAggregate.ts",
+      "sha256": "57c28dcd937945e0c470739c5b82f2ff489c46833ac47a0f1a52b7ab208aa8e7"
+    },
+    {
+      "path": "sdk/ontology/actions/startAssessmentRun.ts",
+      "sha256": "60f21668c50aa1887e805c70fd44654a585139b905a2c8d7892098d308b40c98"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c478799f2c40bbcdf34ba1fbff2aa25217ddadc1474c72167b20118d1777ae31"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "28061b78cbf7e177a44c62d26c814f13cbb126e39f86d9020a2c7d0f95fd38ab"
+    },
+    {
+      "path": "sdk/ontology/objects/AssessmentRun.ts",
+      "sha256": "59b11f784bd0524593ef9945363d3825ba2dae9e9d52d3cc3aa1105ee299118c"
+    },
+    {
+      "path": "sdk/ontology/objects/PollenAggregate.ts",
+      "sha256": "0a463dcdbdb24b8efe01c2ee9c8bc68a41cd93656d4ba25cec1a402fc1a72961"
+    },
+    {
+      "path": "sdk/ontology/objects/PollenStand.ts",
+      "sha256": "47c6a71aed32ddec14001fbef3a5c40415e528f0ab0a51570c3f5480384d56b6"
+    },
+    {
+      "path": "sdk/ontology/objects/RemediationMethod.ts",
+      "sha256": "3f206f4e652ce56d2c25f0056ced3d11a9e6ee6027133ac2ed58c2bbc0f469c7"
+    },
+    {
+      "path": "sdk/ontology/objects/RemediationRoute.ts",
+      "sha256": "272092d0b8d499b95d9cca146ae8d9d9c8d2e4993cee1d0c634f15a10cdf9bb7"
+    },
+    {
+      "path": "sdk/ontology/objects/RemediationVerdict.ts",
+      "sha256": "882354e1e14f31cf74f85209dc906d0a6eb11f8d56733a98309ff7a276a3a837"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
