@@ -1,0 +1,48 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-kafun
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.kafunpollenremediation.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-kafun")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 6)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 900)
+    (:md/sha256 "4598fd809bd018356d42b5aac859c7239745e2e880f33a7413fa61d07b773d4b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 454)
+    (:md/sha256 "6f31dcb3f00da5604fad8307e28255086efe00689966db5ec1ae4f8869222a1b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 740)
+    (:md/sha256 "368dc4daed45b164038f7e7cef8043565cc8be35ab4f7ab985e0a083f8617eaa"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/analyses/README.md")
+    (:md/role :readme)
+    (:md/bytes 1939)
+    (:md/sha256 "48bcc03847b76e8a91ea82fc010dd8235b0d2984b4a0e95b3e3fc36f2cbcd06b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/data-sources/README.md")
+    (:md/role :readme)
+    (:md/bytes 2841)
+    (:md/sha256 "7216b0efa6fbf413d326a59bac230260703589fa82623d6f4d3edba7a209b10b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "docs/storage/README.md")
+    (:md/role :readme)
+    (:md/bytes 1829)
+    (:md/sha256 "a9617ae22a280b83d064195439e58d7106459a1d21624510bb725b1af8b276c5"))
+
+)

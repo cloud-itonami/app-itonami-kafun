@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { PollenStand } from './PollenStand.js';
 import type { RemediationRoute } from './RemediationRoute.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,24 +18,32 @@ import type {
 
 export namespace AssessmentRun {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'routesGenerated'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'runId'
+    | 'runStatus'
     | 'startedAt'
-    | 'status'
-    | 'triggerTopic'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly producedRoutes: RemediationRoute.ObjectSet;
+    readonly coveredStands: PollenStand.ObjectSet;
+    readonly proposedRoutes: RemediationRoute.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,9 +77,15 @@ export namespace AssessmentRun {
     /**
      *   property status: active
      *
-     *   display name: 'RoutesGenerated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly routesGenerated: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +95,15 @@ export namespace AssessmentRun {
     /**
      *   property status: active
      *
+     *   display name: 'RunStatus'
+     */
+    readonly runStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'StartedAt'
      */
     readonly startedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TriggerTopic'
-     */
-    readonly triggerTopic: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +146,7 @@ export interface AssessmentRun extends $ObjectTypeDefinition {
     strictProps: AssessmentRun.StrictProps;
     requiredProps: 'runId';
     apiName: 'AssessmentRun';
-    description: 'A single execution of the kafun remediation pipeline, tracking the run lifecycle from trigger to completion.';
+    description: 'A governed assessment execution that evaluates pollen burden and proposes remediation routes.';
     displayName: 'Assessment Run';
     icon: {
       type: 'blueprint';
@@ -146,18 +155,25 @@ export interface AssessmentRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      producedRoutes: $ObjectMetadata.Link<RemediationRoute, true>;
+      coveredStands: $ObjectMetadata.Link<PollenStand, true>;
+      proposedRoutes: $ObjectMetadata.Link<RemediationRoute, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'runId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +207,15 @@ export interface AssessmentRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RoutesGenerated'
+       *   display name: 'OntologyVerificationState'
        */
-      routesGenerated: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +225,15 @@ export interface AssessmentRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'RunStatus'
+       */
+      runStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'StartedAt'
        */
       startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TriggerTopic'
-       */
-      triggerTopic: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

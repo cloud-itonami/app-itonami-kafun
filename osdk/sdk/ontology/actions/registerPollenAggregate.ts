@@ -17,17 +17,23 @@ export namespace registerPollenAggregate {
       nullable: false;
       type: 'string';
     };
-    compiledAt: {
-      displayName: 'CompiledAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    dataQualityFlag: {
+      displayName: 'DataQualityFlag';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,14 +53,38 @@ export namespace registerPollenAggregate {
       nullable: false;
       type: 'string';
     };
-    regionalIndex: {
-      displayName: 'RegionalIndex';
+    measurementTimestamp: {
+      displayName: 'MeasurementTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    measurementYear: {
+      displayName: 'MeasurementYear';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    pollenDensityIndex: {
+      displayName: 'PollenDensityIndex';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    sourceLabel: {
-      displayName: 'SourceLabel';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    standId: {
+      displayName: 'StandId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -71,23 +101,19 @@ export namespace registerPollenAggregate {
       nullable: false;
       type: 'string';
     };
-    year: {
-      displayName: 'Year';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
   };
 
   /**
-   * Register a new annual pollen aggregate record from the public-aggregates data source.
+   * Registers a new annual pollen burden measurement at stand level from public monitoring data.
    */
   export interface Params {
     readonly aggregateId: ActionParam.PrimitiveType<'string'>;
 
-    readonly compiledAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly dataQualityFlag?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -95,21 +121,27 @@ export namespace registerPollenAggregate {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly regionalIndex: ActionParam.PrimitiveType<'double'>;
+    readonly measurementTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly sourceLabel: ActionParam.PrimitiveType<'string'>;
+    readonly measurementYear: ActionParam.PrimitiveType<'integer'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly pollenDensityIndex: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly standId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly year: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new annual pollen aggregate record from the public-aggregates data source.
+     * Registers a new annual pollen burden measurement at stand level from public monitoring data.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerPollenAggregate.Params,
@@ -124,28 +156,32 @@ export namespace registerPollenAggregate {
 }
 
 /**
- * Register a new annual pollen aggregate record from the public-aggregates data source.
+ * Registers a new annual pollen burden measurement at stand level from public monitoring data.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} aggregateId
- * @param {ActionParam.PrimitiveType<"timestamp">} [compiledAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"boolean">} [dataQualityFlag]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} regionalIndex
- * @param {ActionParam.PrimitiveType<"string">} sourceLabel
+ * @param {ActionParam.PrimitiveType<"timestamp">} [measurementTimestamp]
+ * @param {ActionParam.PrimitiveType<"integer">} measurementYear
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} pollenDensityIndex
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} standId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} year
  */
 export interface registerPollenAggregate extends ActionDefinition<registerPollenAggregate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerPollenAggregate';
-    description: 'Register a new annual pollen aggregate record from the public-aggregates data source.';
+    description: 'Registers a new annual pollen burden measurement at stand level from public monitoring data.';
     displayName: 'Register Pollen Aggregate';
     modifiedEntities: {
       PollenAggregate: {

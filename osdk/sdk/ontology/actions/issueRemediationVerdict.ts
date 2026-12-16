@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace issueRemediationVerdict {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    confidence: {
-      displayName: 'Confidence';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,16 +41,28 @@ export namespace issueRemediationVerdict {
       nullable: false;
       type: 'string';
     };
+    isBinding: {
+      displayName: 'IsBinding';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     issuedAt: {
       displayName: 'IssuedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    rationale: {
-      displayName: 'Rationale';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     routeId: {
@@ -77,8 +89,14 @@ export namespace issueRemediationVerdict {
       nullable: false;
       type: 'string';
     };
-    verdictLabel: {
-      displayName: 'VerdictLabel';
+    verdictOutcome: {
+      displayName: 'VerdictOutcome';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    verdictRationale: {
+      displayName: 'VerdictRationale';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,10 +104,10 @@ export namespace issueRemediationVerdict {
   };
 
   /**
-   * Record an assessment verdict on a proposed remediation route using the remediationVerdict lexicon.
+   * Issues a governance verdict on a proposed remediation route with rationale.
    */
   export interface Params {
-    readonly confidence: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,9 +117,13 @@ export namespace issueRemediationVerdict {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly issuedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isBinding?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly rationale: ActionParam.PrimitiveType<'string'>;
+    readonly issuedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly routeId?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -111,13 +133,15 @@ export namespace issueRemediationVerdict {
 
     readonly verdictId: ActionParam.PrimitiveType<'string'>;
 
-    readonly verdictLabel: ActionParam.PrimitiveType<'string'>;
+    readonly verdictOutcome: ActionParam.PrimitiveType<'string'>;
+
+    readonly verdictRationale: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record an assessment verdict on a proposed remediation route using the remediationVerdict lexicon.
+     * Issues a governance verdict on a proposed remediation route with rationale.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: issueRemediationVerdict.Params,
@@ -132,29 +156,32 @@ export namespace issueRemediationVerdict {
 }
 
 /**
- * Record an assessment verdict on a proposed remediation route using the remediationVerdict lexicon.
+ * Issues a governance verdict on a proposed remediation route with rationale.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} confidence
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [issuedAt]
- * @param {ActionParam.PrimitiveType<"string">} rationale
+ * @param {ActionParam.PrimitiveType<"boolean">} [isBinding]
+ * @param {ActionParam.PrimitiveType<"timestamp">} issuedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} [routeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} verdictId
- * @param {ActionParam.PrimitiveType<"string">} verdictLabel
+ * @param {ActionParam.PrimitiveType<"string">} verdictOutcome
+ * @param {ActionParam.PrimitiveType<"string">} verdictRationale
  */
 export interface issueRemediationVerdict extends ActionDefinition<issueRemediationVerdict.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'issueRemediationVerdict';
-    description: 'Record an assessment verdict on a proposed remediation route using the remediationVerdict lexicon.';
+    description: 'Issues a governance verdict on a proposed remediation route with rationale.';
     displayName: 'Issue Remediation Verdict';
     modifiedEntities: {
       RemediationVerdict: {

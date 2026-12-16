@@ -17,24 +17,39 @@ import type {
 
 export namespace RemediationMethod {
   export type PropertyKeys =
+    | 'approvalTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAutomated'
-    | 'maxScaleHa'
+    | 'isApproved'
     | 'methodCategory'
     | 'methodId'
-    | 'methodLabel'
+    | 'methodName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'routeId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly primaryMethod: $SingleLinkAccessor<RemediationRoute>;
+    readonly route: $SingleLinkAccessor<RemediationRoute>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ApprovalTimestamp'
+     */
+    readonly approvalTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,15 +77,9 @@ export namespace RemediationMethod {
     /**
      *   property status: active
      *
-     *   display name: 'IsAutomated'
+     *   display name: 'IsApproved'
      */
-    readonly isAutomated: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'MaxScaleHa'
-     */
-    readonly maxScaleHa: $PropType['double'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -86,9 +95,21 @@ export namespace RemediationMethod {
     /**
      *   property status: active
      *
-     *   display name: 'MethodLabel'
+     *   display name: 'MethodName'
      */
-    readonly methodLabel: $PropType['string'] | undefined;
+    readonly methodName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface RemediationMethod extends $ObjectTypeDefinition {
     strictProps: RemediationMethod.StrictProps;
     requiredProps: 'methodId';
     apiName: 'RemediationMethod';
-    description: 'A named remediation method defined in the pollenRemediationMap lexicon, used to classify restoration approaches.';
+    description: 'A cataloged restoration method available for inclusion in remediation routes.';
     displayName: 'Remediation Method';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,30 @@ export interface RemediationMethod extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      primaryMethod: $ObjectMetadata.Link<RemediationRoute, false>;
+      route: $ObjectMetadata.Link<RemediationRoute, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'methodId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ApprovalTimestamp'
+       */
+      approvalTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,15 +218,9 @@ export interface RemediationMethod extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAutomated'
+       *   display name: 'IsApproved'
        */
-      isAutomated: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'MaxScaleHa'
-       */
-      maxScaleHa: $PropertyDef<'double', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +236,21 @@ export interface RemediationMethod extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MethodLabel'
+       *   display name: 'MethodName'
        */
-      methodLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      methodName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

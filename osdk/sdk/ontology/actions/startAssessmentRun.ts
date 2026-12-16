@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace startAssessmentRun {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     completedAt: {
       displayName: 'CompletedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     createdAt: {
@@ -41,14 +47,26 @@ export namespace startAssessmentRun {
       nullable: false;
       type: 'string';
     };
-    routesGenerated: {
-      displayName: 'RoutesGenerated';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     runId: {
       displayName: 'RunId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    runStatus: {
+      displayName: 'RunStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -58,18 +76,6 @@ export namespace startAssessmentRun {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    status: {
-      displayName: 'Status';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    triggerTopic: {
-      displayName: 'TriggerTopic';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +92,12 @@ export namespace startAssessmentRun {
   };
 
   /**
-   * Initiate a new assessment run triggered by a KSE topic event.
+   * Initiates a governed assessment run to evaluate pollen burden across monitored stands.
    */
   export interface Params {
-    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +107,15 @@ export namespace startAssessmentRun {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly routesGenerated?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly runId: ActionParam.PrimitiveType<'string'>;
 
+    readonly runStatus: ActionParam.PrimitiveType<'string'>;
+
     readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly status: ActionParam.PrimitiveType<'string'>;
-
-    readonly triggerTopic: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace startAssessmentRun {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiate a new assessment run triggered by a KSE topic event.
+     * Initiates a governed assessment run to evaluate pollen burden across monitored stands.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: startAssessmentRun.Params,
@@ -132,29 +140,30 @@ export namespace startAssessmentRun {
 }
 
 /**
- * Initiate a new assessment run triggered by a KSE topic event.
+ * Initiates a governed assessment run to evaluate pollen burden across monitored stands.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} completedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [routesGenerated]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} runId
+ * @param {ActionParam.PrimitiveType<"string">} runStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
- * @param {ActionParam.PrimitiveType<"string">} status
- * @param {ActionParam.PrimitiveType<"string">} triggerTopic
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface startAssessmentRun extends ActionDefinition<startAssessmentRun.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'startAssessmentRun';
-    description: 'Initiate a new assessment run triggered by a KSE topic event.';
+    description: 'Initiates a governed assessment run to evaluate pollen burden across monitored stands.';
     displayName: 'Start Assessment Run';
     modifiedEntities: {
       AssessmentRun: {

@@ -17,30 +17,33 @@ import type {
 
 export namespace RemediationVerdict {
   export type PropertyKeys =
-    | 'confidence'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isBinding'
     | 'issuedAt'
-    | 'rationale'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'routeId'
     | 'updatedAt'
     | 'validationDigest'
     | 'verdictId'
-    | 'verdictLabel';
+    | 'verdictOutcome'
+    | 'verdictRationale';
 
   export interface Links {
-    readonly assessedRoute: $SingleLinkAccessor<RemediationRoute>;
+    readonly route: $SingleLinkAccessor<RemediationRoute>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Confidence'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidence: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,15 +71,27 @@ export namespace RemediationVerdict {
     /**
      *   property status: active
      *
+     *   display name: 'IsBinding'
+     */
+    readonly isBinding: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'IssuedAt'
      */
     readonly issuedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Rationale'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly rationale: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,9 +119,15 @@ export namespace RemediationVerdict {
     /**
      *   property status: active
      *
-     *   display name: 'VerdictLabel'
+     *   display name: 'VerdictOutcome'
      */
-    readonly verdictLabel: $PropType['string'] | undefined;
+    readonly verdictOutcome: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerdictRationale'
+     */
+    readonly verdictRationale: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +158,7 @@ export interface RemediationVerdict extends $ObjectTypeDefinition {
     strictProps: RemediationVerdict.StrictProps;
     requiredProps: 'verdictId';
     apiName: 'RemediationVerdict';
-    description: 'An assessment verdict on a proposed remediation route, recorded in the lex/remediationVerdict.edn vocabulary.';
+    description: 'A governance verdict issued on a proposed remediation route.';
     displayName: 'Remediation Verdict';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface RemediationVerdict extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessedRoute: $ObjectMetadata.Link<RemediationRoute, false>;
+      route: $ObjectMetadata.Link<RemediationRoute, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'verdictId';
@@ -161,9 +182,9 @@ export interface RemediationVerdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Confidence'
+       *   display name: 'CanonicalTargetId'
        */
-      confidence: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,15 +212,27 @@ export interface RemediationVerdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsBinding'
+       */
+      isBinding: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'IssuedAt'
        */
       issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Rationale'
+       *   display name: 'OntologyVerificationState'
        */
-      rationale: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,9 +260,15 @@ export interface RemediationVerdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerdictLabel'
+       *   display name: 'VerdictOutcome'
        */
-      verdictLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      verdictOutcome: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerdictRationale'
+       */
+      verdictRationale: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.RemediationVerdict';
     status: 'ACTIVE';

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace proposeRemediationRoute {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,8 +47,26 @@ export namespace proposeRemediationRoute {
       nullable: false;
       type: 'string';
     };
-    priorityScore: {
-      displayName: 'PriorityScore';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    proposedAt: {
+      displayName: 'ProposedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    resourceEstimate: {
+      displayName: 'ResourceEstimate';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -65,12 +89,6 @@ export namespace proposeRemediationRoute {
       nullable: true;
       type: 'string';
     };
-    standId: {
-      displayName: 'StandId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
@@ -86,9 +104,11 @@ export namespace proposeRemediationRoute {
   };
 
   /**
-   * Generate a new bounded restoration route proposal for a pollen stand based on current burden data.
+   * Proposes a bounded restoration route based on assessment findings and approved methods.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +119,19 @@ export namespace proposeRemediationRoute {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly priorityScore: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly proposedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resourceEstimate: ActionParam.PrimitiveType<'double'>;
 
     readonly routeDescription: ActionParam.PrimitiveType<'string'>;
 
     readonly routeId: ActionParam.PrimitiveType<'string'>;
 
     readonly runId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly standId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace proposeRemediationRoute {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generate a new bounded restoration route proposal for a pollen stand based on current burden data.
+     * Proposes a bounded restoration route based on assessment findings and approved methods.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: proposeRemediationRoute.Params,
@@ -132,29 +156,32 @@ export namespace proposeRemediationRoute {
 }
 
 /**
- * Generate a new bounded restoration route proposal for a pollen stand based on current burden data.
+ * Proposes a bounded restoration route based on assessment findings and approved methods.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"integer">} estimatedDurationDays
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} priorityScore
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [proposedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} resourceEstimate
  * @param {ActionParam.PrimitiveType<"string">} routeDescription
  * @param {ActionParam.PrimitiveType<"string">} routeId
  * @param {ActionParam.PrimitiveType<"string">} [runId]
- * @param {ActionParam.PrimitiveType<"string">} [standId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface proposeRemediationRoute extends ActionDefinition<proposeRemediationRoute.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'proposeRemediationRoute';
-    description: 'Generate a new bounded restoration route proposal for a pollen stand based on current burden data.';
+    description: 'Proposes a bounded restoration route based on assessment findings and approved methods.';
     displayName: 'Propose Remediation Route';
     modifiedEntities: {
       RemediationRoute: {
