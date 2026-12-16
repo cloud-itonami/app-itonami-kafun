@@ -2,7 +2,7 @@
   "actionTypes": {
     "complete-assessment-run": {
       "apiName": "complete-assessment-run",
-      "description": "Mark an assessment run as complete and record the number of routes generated.",
+      "description": "Marks an assessment run as completed and finalizes its validation digest.",
       "displayName": "Complete Assessment Run",
       "operations": [
         {
@@ -11,13 +11,22 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "completedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CompletedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -100,12 +109,21 @@
             }
           }
         },
-        "routesGenerated": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RoutesGenerated",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -118,30 +136,21 @@
           "required": true,
           "typeClasses": []
         },
+        "runStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunStatus",
+          "required": true,
+          "typeClasses": []
+        },
         "startedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "StartedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
-          "required": true,
-          "typeClasses": []
-        },
-        "triggerTopic": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TriggerTopic",
           "required": true,
           "typeClasses": []
         },
@@ -169,7 +178,7 @@
     },
     "issue-remediation-verdict": {
       "apiName": "issue-remediation-verdict",
-      "description": "Record an assessment verdict on a proposed remediation route using the remediationVerdict lexicon.",
+      "description": "Issues a governance verdict on a proposed remediation route with rationale.",
       "displayName": "Issue Remediation Verdict",
       "operations": [
         {
@@ -178,13 +187,13 @@
         }
       ],
       "parameters": {
-        "confidence": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Confidence",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -267,22 +276,40 @@
             }
           }
         },
+        "isBinding": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsBinding",
+          "required": false,
+          "typeClasses": []
+        },
         "issuedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "IssuedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "rationale": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Rationale",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "routeId": {
@@ -321,12 +348,21 @@
           "required": true,
           "typeClasses": []
         },
-        "verdictLabel": {
+        "verdictOutcome": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "VerdictLabel",
+          "displayName": "VerdictOutcome",
+          "required": true,
+          "typeClasses": []
+        },
+        "verdictRationale": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VerdictRationale",
           "required": true,
           "typeClasses": []
         }
@@ -336,7 +372,7 @@
     },
     "propose-remediation-route": {
       "apiName": "propose-remediation-route",
-      "description": "Generate a new bounded restoration route proposal for a pollen stand based on current burden data.",
+      "description": "Proposes a bounded restoration route based on assessment findings and approved methods.",
       "displayName": "Propose Remediation Route",
       "operations": [
         {
@@ -345,6 +381,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -434,12 +479,39 @@
             }
           }
         },
-        "priorityScore": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "proposedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ProposedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resourceEstimate": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "PriorityScore",
+          "displayName": "ResourceEstimate",
           "required": true,
           "typeClasses": []
         },
@@ -470,15 +542,6 @@
           "required": false,
           "typeClasses": []
         },
-        "standId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "StandId",
-          "required": false,
-          "typeClasses": []
-        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -503,7 +566,7 @@
     },
     "register-pollen-aggregate": {
       "apiName": "register-pollen-aggregate",
-      "description": "Register a new annual pollen aggregate record from the public-aggregates data source.",
+      "description": "Registers a new annual pollen burden measurement at stand level from public monitoring data.",
       "displayName": "Register Pollen Aggregate",
       "operations": [
         {
@@ -521,12 +584,12 @@
           "required": true,
           "typeClasses": []
         },
-        "compiledAt": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CompiledAt",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -537,6 +600,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "dataQualityFlag": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "DataQualityFlag",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -610,21 +682,57 @@
             }
           }
         },
-        "regionalIndex": {
+        "measurementTimestamp": {
           "dataType": {
-            "type": "double"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "RegionalIndex",
+          "displayName": "MeasurementTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "measurementYear": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "MeasurementYear",
           "required": true,
           "typeClasses": []
         },
-        "sourceLabel": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceLabel",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pollenDensityIndex": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "PollenDensityIndex",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "standId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StandId",
           "required": true,
           "typeClasses": []
         },
@@ -645,15 +753,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "year": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "Year",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.register-pollen-aggregate",
@@ -661,7 +760,7 @@
     },
     "start-assessment-run": {
       "apiName": "start-assessment-run",
-      "description": "Initiate a new assessment run triggered by a KSE topic event.",
+      "description": "Initiates a governed assessment run to evaluate pollen burden across monitored stands.",
       "displayName": "Start Assessment Run",
       "operations": [
         {
@@ -670,13 +769,22 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "completedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CompletedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -759,12 +867,21 @@
             }
           }
         },
-        "routesGenerated": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RoutesGenerated",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -777,30 +894,21 @@
           "required": true,
           "typeClasses": []
         },
+        "runStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunStatus",
+          "required": true,
+          "typeClasses": []
+        },
         "startedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "StartedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
-          "required": true,
-          "typeClasses": []
-        },
-        "triggerTopic": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TriggerTopic",
           "required": true,
           "typeClasses": []
         },
@@ -829,117 +937,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kafun under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AssessmentRun": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -948,10 +1048,18 @@
       },
       "linkTypes": [
         {
-          "apiName": "producedRoutes",
+          "apiName": "coveredStands",
           "cardinality": "MANY",
-          "displayName": "producedRoutes",
-          "linkTypeRid": "ri.AssessmentRun.run-produced-route.RemediationRoute",
+          "displayName": "coveredStands",
+          "linkTypeRid": "ri.AssessmentRun.assessment-run-covers-stand.PollenStand",
+          "objectTypeApiName": "PollenStand",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "proposedRoutes",
+          "cardinality": "MANY",
+          "displayName": "proposedRoutes",
+          "linkTypeRid": "ri.AssessmentRun.assessment-run-proposes-route.RemediationRoute",
           "objectTypeApiName": "RemediationRoute",
           "status": "ACTIVE"
         }
@@ -960,7 +1068,7 @@
         "aliases": [],
         "apiName": "AssessmentRun",
         "datasources": [],
-        "description": "A single execution of the kafun remediation pipeline, tracking the run lifecycle from trigger to completion.",
+        "description": "A governed assessment execution that evaluates pollen burden and proposes remediation routes.",
         "displayName": "Assessment Run",
         "icon": {
           "color": "#2D72D2",
@@ -970,6 +1078,18 @@
         "pluralDisplayName": "",
         "primaryKey": "runId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AssessmentRun.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1030,12 +1150,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "routesGenerated": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "RoutesGenerated",
-            "rid": "ri.AssessmentRun.routesGenerated",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AssessmentRun.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AssessmentRun.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1054,36 +1186,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "runStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RunStatus",
+            "rid": "ri.AssessmentRun.runStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "startedAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "StartedAt",
             "rid": "ri.AssessmentRun.startedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Status",
-            "rid": "ri.AssessmentRun.status",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "triggerTopic": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TriggerTopic",
-            "rid": "ri.AssessmentRun.triggerTopic",
             "status": {
               "type": "active"
             },
@@ -1124,7 +1244,7 @@
     "PollenAggregate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1133,11 +1253,30 @@
       },
       "linkTypes": [
         {
-          "apiName": "coveredStands",
-          "cardinality": "MANY",
-          "displayName": "coveredStands",
-          "linkTypeRid": "ri.PollenAggregate.aggregate-covers-stand.PollenStand",
+          "apiName": "stand",
+          "cardinality": "ONE",
+          "displayName": "stand",
+          "foreignKeyPropertyApiName": "standId",
+          "linkTypeRid": "ri.PollenStand.stand-has-aggregate.PollenAggregate",
           "objectTypeApiName": "PollenStand",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kafun-pollen-remediation-to-repository-anchor.PollenAggregate",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kafun-pollen-remediation-to-canonical-parent.PollenAggregate",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1145,7 +1284,7 @@
         "aliases": [],
         "apiName": "PollenAggregate",
         "datasources": [],
-        "description": "An annual pollen aggregate record sourced from data/public-aggregates for regional analysis.",
+        "description": "Annual pollen burden measurement aggregated at stand level from public data sources.",
         "displayName": "Pollen Aggregate",
         "icon": {
           "color": "#2D72D2",
@@ -1167,12 +1306,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "compiledAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CompiledAt",
-            "rid": "ri.PollenAggregate.compiledAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PollenAggregate.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1185,6 +1324,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.PollenAggregate.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dataQualityFlag": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "DataQualityFlag",
+            "rid": "ri.PollenAggregate.dataQualityFlag",
             "status": {
               "type": "active"
             },
@@ -1227,24 +1378,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "regionalIndex": {
+          "measurementTimestamp": {
             "dataType": {
-              "type": "double"
+              "type": "timestamp"
             },
-            "displayName": "RegionalIndex",
-            "rid": "ri.PollenAggregate.regionalIndex",
+            "displayName": "MeasurementTimestamp",
+            "rid": "ri.PollenAggregate.measurementTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceLabel": {
+          "measurementYear": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "MeasurementYear",
+            "rid": "ri.PollenAggregate.measurementYear",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceLabel",
-            "rid": "ri.PollenAggregate.sourceLabel",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PollenAggregate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pollenDensityIndex": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "PollenDensityIndex",
+            "rid": "ri.PollenAggregate.pollenDensityIndex",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PollenAggregate.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "standId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StandId",
+            "rid": "ri.PollenAggregate.standId",
             "status": {
               "type": "active"
             },
@@ -1274,18 +1473,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "year": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "Year",
-            "rid": "ri.PollenAggregate.year",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.PollenAggregate",
@@ -1297,7 +1484,7 @@
     "PollenStand": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1306,20 +1493,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "remediationRoutes",
+          "apiName": "aggregates",
           "cardinality": "MANY",
-          "displayName": "remediationRoutes",
-          "linkTypeRid": "ri.PollenStand.stand-has-remediation-route.RemediationRoute",
-          "objectTypeApiName": "RemediationRoute",
+          "displayName": "aggregates",
+          "linkTypeRid": "ri.PollenStand.stand-has-aggregate.PollenAggregate",
+          "objectTypeApiName": "PollenAggregate",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourceAggregate",
+          "apiName": "assessmentRun",
           "cardinality": "ONE",
-          "displayName": "sourceAggregate",
-          "foreignKeyPropertyApiName": "aggregateId",
-          "linkTypeRid": "ri.PollenAggregate.aggregate-covers-stand.PollenStand",
-          "objectTypeApiName": "PollenAggregate",
+          "displayName": "assessmentRun",
+          "foreignKeyPropertyApiName": "runId",
+          "linkTypeRid": "ri.AssessmentRun.assessment-run-covers-stand.PollenStand",
+          "objectTypeApiName": "AssessmentRun",
           "status": "ACTIVE"
         }
       ],
@@ -1327,7 +1514,7 @@
         "aliases": [],
         "apiName": "PollenStand",
         "datasources": [],
-        "description": "An aggregate forest stand unit with measured pollen burden data used as the input to remediation assessment.",
+        "description": "A forest stand under pollen monitoring within the restoration domain.",
         "displayName": "Pollen Stand",
         "icon": {
           "color": "#2D72D2",
@@ -1337,24 +1524,24 @@
         "pluralDisplayName": "",
         "primaryKey": "standId",
         "properties": {
-          "aggregateId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AggregateId",
-            "rid": "ri.PollenStand.aggregateId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "areaHectares": {
             "dataType": {
               "type": "double"
             },
             "displayName": "AreaHectares",
             "rid": "ri.PollenStand.areaHectares",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PollenStand.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1421,24 +1608,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastAssessedAt": {
+          "lastSurveyTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastAssessedAt",
-            "rid": "ri.PollenStand.lastAssessedAt",
+            "displayName": "LastSurveyTimestamp",
+            "rid": "ri.PollenStand.lastSurveyTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pollenBurdenIndex": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "PollenBurdenIndex",
-            "rid": "ri.PollenStand.pollenBurdenIndex",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PollenStand.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PollenStand.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RunId",
+            "rid": "ri.PollenStand.runId",
             "status": {
               "type": "active"
             },
@@ -1503,7 +1714,7 @@
     "RemediationMethod": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1512,11 +1723,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "primaryMethod",
+          "apiName": "route",
           "cardinality": "ONE",
-          "displayName": "primaryMethod",
+          "displayName": "route",
           "foreignKeyPropertyApiName": "routeId",
-          "linkTypeRid": "ri.RemediationRoute.route-uses-method.RemediationMethod",
+          "linkTypeRid": "ri.RemediationRoute.route-includes-method.RemediationMethod",
           "objectTypeApiName": "RemediationRoute",
           "status": "ACTIVE"
         }
@@ -1525,7 +1736,7 @@
         "aliases": [],
         "apiName": "RemediationMethod",
         "datasources": [],
-        "description": "A named remediation method defined in the pollenRemediationMap lexicon, used to classify restoration approaches.",
+        "description": "A cataloged restoration method available for inclusion in remediation routes.",
         "displayName": "Remediation Method",
         "icon": {
           "color": "#2D72D2",
@@ -1535,6 +1746,30 @@
         "pluralDisplayName": "",
         "primaryKey": "methodId",
         "properties": {
+          "approvalTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ApprovalTimestamp",
+            "rid": "ri.RemediationMethod.approvalTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RemediationMethod.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1583,24 +1818,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAutomated": {
+          "isApproved": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAutomated",
-            "rid": "ri.RemediationMethod.isAutomated",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "maxScaleHa": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "MaxScaleHa",
-            "rid": "ri.RemediationMethod.maxScaleHa",
+            "displayName": "IsApproved",
+            "rid": "ri.RemediationMethod.isApproved",
             "status": {
               "type": "active"
             },
@@ -1631,12 +1854,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "methodLabel": {
+          "methodName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MethodLabel",
-            "rid": "ri.RemediationMethod.methodLabel",
+            "displayName": "MethodName",
+            "rid": "ri.RemediationMethod.methodName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RemediationMethod.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RemediationMethod.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1689,7 +1936,7 @@
     "RemediationRoute": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1698,37 +1945,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "originStand",
+          "apiName": "assessmentRun",
           "cardinality": "ONE",
-          "displayName": "originStand",
-          "foreignKeyPropertyApiName": "standId",
-          "linkTypeRid": "ri.PollenStand.stand-has-remediation-route.RemediationRoute",
-          "objectTypeApiName": "PollenStand",
+          "displayName": "assessmentRun",
+          "foreignKeyPropertyApiName": "runId",
+          "linkTypeRid": "ri.AssessmentRun.assessment-run-proposes-route.RemediationRoute",
+          "objectTypeApiName": "AssessmentRun",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "includedMethods",
+          "cardinality": "MANY",
+          "displayName": "includedMethods",
+          "linkTypeRid": "ri.RemediationRoute.route-includes-method.RemediationMethod",
+          "objectTypeApiName": "RemediationMethod",
           "status": "ACTIVE"
         },
         {
           "apiName": "verdicts",
           "cardinality": "MANY",
           "displayName": "verdicts",
-          "linkTypeRid": "ri.RemediationRoute.route-has-verdict.RemediationVerdict",
+          "linkTypeRid": "ri.RemediationRoute.route-receives-verdict.RemediationVerdict",
           "objectTypeApiName": "RemediationVerdict",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "applicableMethods",
-          "cardinality": "MANY",
-          "displayName": "applicableMethods",
-          "linkTypeRid": "ri.RemediationRoute.route-uses-method.RemediationMethod",
-          "objectTypeApiName": "RemediationMethod",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "originRun",
-          "cardinality": "ONE",
-          "displayName": "originRun",
-          "foreignKeyPropertyApiName": "runId",
-          "linkTypeRid": "ri.AssessmentRun.run-produced-route.RemediationRoute",
-          "objectTypeApiName": "AssessmentRun",
           "status": "ACTIVE"
         }
       ],
@@ -1736,7 +1974,7 @@
         "aliases": [],
         "apiName": "RemediationRoute",
         "datasources": [],
-        "description": "A bounded restoration route proposal generated by the kafun actor for a given pollen stand.",
+        "description": "A bounded restoration route proposal derived from assessment findings.",
         "displayName": "Remediation Route",
         "icon": {
           "color": "#2D72D2",
@@ -1746,6 +1984,18 @@
         "pluralDisplayName": "",
         "primaryKey": "routeId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RemediationRoute.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1806,12 +2056,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "priorityScore": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RemediationRoute.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proposedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ProposedAt",
+            "rid": "ri.RemediationRoute.proposedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RemediationRoute.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resourceEstimate": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "PriorityScore",
-            "rid": "ri.RemediationRoute.priorityScore",
+            "displayName": "ResourceEstimate",
+            "rid": "ri.RemediationRoute.resourceEstimate",
             "status": {
               "type": "active"
             },
@@ -1854,18 +2140,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "standId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "StandId",
-            "rid": "ri.RemediationRoute.standId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1900,7 +2174,7 @@
     "RemediationVerdict": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1909,11 +2183,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "assessedRoute",
+          "apiName": "route",
           "cardinality": "ONE",
-          "displayName": "assessedRoute",
+          "displayName": "route",
           "foreignKeyPropertyApiName": "routeId",
-          "linkTypeRid": "ri.RemediationRoute.route-has-verdict.RemediationVerdict",
+          "linkTypeRid": "ri.RemediationRoute.route-receives-verdict.RemediationVerdict",
           "objectTypeApiName": "RemediationRoute",
           "status": "ACTIVE"
         }
@@ -1922,7 +2196,7 @@
         "aliases": [],
         "apiName": "RemediationVerdict",
         "datasources": [],
-        "description": "An assessment verdict on a proposed remediation route, recorded in the lex/remediationVerdict.edn vocabulary.",
+        "description": "A governance verdict issued on a proposed remediation route.",
         "displayName": "Remediation Verdict",
         "icon": {
           "color": "#2D72D2",
@@ -1932,12 +2206,12 @@
         "pluralDisplayName": "",
         "primaryKey": "verdictId",
         "properties": {
-          "confidence": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "Confidence",
-            "rid": "ri.RemediationVerdict.confidence",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RemediationVerdict.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1992,6 +2266,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isBinding": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsBinding",
+            "rid": "ri.RemediationVerdict.isBinding",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "issuedAt": {
             "dataType": {
               "type": "timestamp"
@@ -2004,12 +2290,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rationale": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Rationale",
-            "rid": "ri.RemediationVerdict.rationale",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RemediationVerdict.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RemediationVerdict.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2064,12 +2362,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "verdictLabel": {
+          "verdictOutcome": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "VerdictLabel",
-            "rid": "ri.RemediationVerdict.verdictLabel",
+            "displayName": "VerdictOutcome",
+            "rid": "ri.RemediationVerdict.verdictOutcome",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verdictRationale": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VerdictRationale",
+            "rid": "ri.RemediationVerdict.verdictRationale",
             "status": {
               "type": "active"
             },
@@ -2082,54 +2392,176 @@
         "titleProperty": "verdictId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kafunPollenRemediationGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kafunPollenRemediationGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kafun-pollen-remediation-to-repository-anchor.PollenAggregate",
+          "objectTypeApiName": "PollenAggregate",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kafunPollenRemediationDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kafunPollenRemediationDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kafun-pollen-remediation-to-canonical-parent.PollenAggregate",
+          "objectTypeApiName": "PollenAggregate",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKafun",
-    "description": "Assessment-only ontology that models stand-level pollen burden, remediation route proposals, and verdict outcomes for the Itonami public-operations restoration plane.",
+    "description": "Governed assessment-only ontology that transforms aggregate stand-level pollen burden into bounded restoration routes without performing forestry work or tracking individual health data.",
     "displayName": "Kafun Pollen Remediation Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kafun-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

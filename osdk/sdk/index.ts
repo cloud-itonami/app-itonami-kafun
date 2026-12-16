@@ -12,6 +12,8 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   AssessmentRun,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   PollenAggregate,
   PollenStand,
   RemediationMethod,

@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RemediationRoute } from './RemediationRoute.js';
 import type { PollenAggregate } from './PollenAggregate.js';
+import type { AssessmentRun } from './AssessmentRun.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,38 +18,40 @@ import type {
 
 export namespace PollenStand {
   export type PropertyKeys =
-    | 'aggregateId'
     | 'areaHectares'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'dominantSpecies'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastAssessedAt'
-    | 'pollenBurdenIndex'
+    | 'lastSurveyTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'runId'
     | 'standId'
     | 'standName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly remediationRoutes: RemediationRoute.ObjectSet;
-    readonly sourceAggregate: $SingleLinkAccessor<PollenAggregate>;
+    readonly aggregates: PollenAggregate.ObjectSet;
+    readonly assessmentRun: $SingleLinkAccessor<AssessmentRun>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AggregateId'
-     */
-    readonly aggregateId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'AreaHectares'
      */
     readonly areaHectares: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,15 +85,27 @@ export namespace PollenStand {
     /**
      *   property status: active
      *
-     *   display name: 'LastAssessedAt'
+     *   display name: 'LastSurveyTimestamp'
      */
-    readonly lastAssessedAt: $PropType['timestamp'] | undefined;
+    readonly lastSurveyTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PollenBurdenIndex'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pollenBurdenIndex: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RunId'
+     */
+    readonly runId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +160,7 @@ export interface PollenStand extends $ObjectTypeDefinition {
     strictProps: PollenStand.StrictProps;
     requiredProps: 'standId';
     apiName: 'PollenStand';
-    description: 'An aggregate forest stand unit with measured pollen burden data used as the input to remediation assessment.';
+    description: 'A forest stand under pollen monitoring within the restoration domain.';
     displayName: 'Pollen Stand';
     icon: {
       type: 'blueprint';
@@ -155,14 +169,14 @@ export interface PollenStand extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      remediationRoutes: $ObjectMetadata.Link<RemediationRoute, true>;
-      sourceAggregate: $ObjectMetadata.Link<PollenAggregate, false>;
+      aggregates: $ObjectMetadata.Link<PollenAggregate, true>;
+      assessmentRun: $ObjectMetadata.Link<AssessmentRun, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'standId';
@@ -171,15 +185,15 @@ export interface PollenStand extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AggregateId'
-       */
-      aggregateId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'AreaHectares'
        */
       areaHectares: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,15 +227,27 @@ export interface PollenStand extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastAssessedAt'
+       *   display name: 'LastSurveyTimestamp'
        */
-      lastAssessedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastSurveyTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PollenBurdenIndex'
+       *   display name: 'OntologyVerificationState'
        */
-      pollenBurdenIndex: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RunId'
+       */
+      runId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

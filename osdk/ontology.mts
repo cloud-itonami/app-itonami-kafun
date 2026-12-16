@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,170 +34,145 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kafun under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
+
+export const objPollenAggregate = defineObject({
+  apiName: "PollenAggregate",
+  displayName: "Pollen Aggregate",
+  pluralDisplayName: "Pollen Aggregates",
+  description: "Annual pollen burden measurement aggregated at stand level from public data sources.",
+  primaryKeyPropertyApiName: "aggregateId",
+  titlePropertyApiName: "aggregateId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    aggregateId: str(),
+    standId: str(),
+    pollenDensityIndex: dbl(),
+    measurementYear: int(),
+    measurementTimestamp: ts(),
+    dataQualityFlag: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
 
 export const objPollenStand = defineObject({
   apiName: "PollenStand",
   displayName: "Pollen Stand",
   pluralDisplayName: "Pollen Stands",
-  description: "An aggregate forest stand unit with measured pollen burden data used as the input to remediation assessment.",
+  description: "A forest stand under pollen monitoring within the restoration domain.",
   primaryKeyPropertyApiName: "standId",
   titlePropertyApiName: "standId",
   implementsInterfaces: interfaceMapping,
   properties: {
     standId: str(),
     standName: str(),
-    pollenBurdenIndex: dbl(),
     areaHectares: dbl(),
     dominantSpecies: str(),
-    lastAssessedAt: ts(),
-    aggregateId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objRemediationRoute = defineObject({
-  apiName: "RemediationRoute",
-  displayName: "Remediation Route",
-  pluralDisplayName: "Remediation Routes",
-  description: "A bounded restoration route proposal generated by the kafun actor for a given pollen stand.",
-  primaryKeyPropertyApiName: "routeId",
-  titlePropertyApiName: "routeId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    routeId: str(),
-    routeDescription: str(),
-    estimatedDurationDays: int(),
-    priorityScore: dbl(),
-    standId: str(),
+    lastSurveyTimestamp: ts(),
     runId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objRemediationVerdict = defineObject({
-  apiName: "RemediationVerdict",
-  displayName: "Remediation Verdict",
-  pluralDisplayName: "Remediation Verdicts",
-  description: "An assessment verdict on a proposed remediation route, recorded in the lex/remediationVerdict.edn vocabulary.",
-  primaryKeyPropertyApiName: "verdictId",
-  titlePropertyApiName: "verdictId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    verdictId: str(),
-    verdictLabel: str(),
-    confidence: dbl(),
-    rationale: str(),
-    issuedAt: ts(),
-    routeId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objPollenAggregate = defineObject({
-  apiName: "PollenAggregate",
-  displayName: "Pollen Aggregate",
-  pluralDisplayName: "Pollen Aggregates",
-  description: "An annual pollen aggregate record sourced from data/public-aggregates for regional analysis.",
-  primaryKeyPropertyApiName: "aggregateId",
-  titlePropertyApiName: "aggregateId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    aggregateId: str(),
-    year: int(),
-    regionalIndex: dbl(),
-    sourceLabel: str(),
-    compiledAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objRemediationMethod = defineObject({
-  apiName: "RemediationMethod",
-  displayName: "Remediation Method",
-  pluralDisplayName: "Remediation Methods",
-  description: "A named remediation method defined in the pollenRemediationMap lexicon, used to classify restoration approaches.",
-  primaryKeyPropertyApiName: "methodId",
-  titlePropertyApiName: "methodId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    methodId: str(),
-    methodLabel: str(),
-    methodCategory: str(),
-    isAutomated: bool(),
-    maxScaleHa: dbl(),
-    routeId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,51 +182,202 @@ export const objAssessmentRun = defineObject({
   apiName: "AssessmentRun",
   displayName: "Assessment Run",
   pluralDisplayName: "Assessment Runs",
-  description: "A single execution of the kafun remediation pipeline, tracking the run lifecycle from trigger to completion.",
+  description: "A governed assessment execution that evaluates pollen burden and proposes remediation routes.",
   primaryKeyPropertyApiName: "runId",
   titlePropertyApiName: "runId",
   implementsInterfaces: interfaceMapping,
   properties: {
     runId: str(),
-    triggerTopic: str(),
-    status: str(),
+    runStatus: str(),
     startedAt: ts(),
     completedAt: ts(),
-    routesGenerated: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkStandHasRemediationRoute = defineLink({
-  apiName: "standHasRemediationRoute",
+export const objRemediationRoute = defineObject({
+  apiName: "RemediationRoute",
+  displayName: "Remediation Route",
+  pluralDisplayName: "Remediation Routes",
+  description: "A bounded restoration route proposal derived from assessment findings.",
+  primaryKeyPropertyApiName: "routeId",
+  titlePropertyApiName: "routeId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    routeId: str(),
+    routeDescription: str(),
+    estimatedDurationDays: int(),
+    resourceEstimate: dbl(),
+    proposedAt: ts(),
+    runId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objRemediationMethod = defineObject({
+  apiName: "RemediationMethod",
+  displayName: "Remediation Method",
+  pluralDisplayName: "Remediation Methods",
+  description: "A cataloged restoration method available for inclusion in remediation routes.",
+  primaryKeyPropertyApiName: "methodId",
+  titlePropertyApiName: "methodId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    methodId: str(),
+    methodName: str(),
+    methodCategory: str(),
+    isApproved: bool(),
+    approvalTimestamp: ts(),
+    routeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objRemediationVerdict = defineObject({
+  apiName: "RemediationVerdict",
+  displayName: "Remediation Verdict",
+  pluralDisplayName: "Remediation Verdicts",
+  description: "A governance verdict issued on a proposed remediation route.",
+  primaryKeyPropertyApiName: "verdictId",
+  titlePropertyApiName: "verdictId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    verdictId: str(),
+    verdictOutcome: str(),
+    verdictRationale: str(),
+    issuedAt: ts(),
+    isBinding: bool(),
+    routeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkStandHasAggregate = defineLink({
+  apiName: "standHasAggregate",
   one: {
     object: objPollenStand,
     metadata: {
-      apiName: "remediationRoutes",
-      displayName: "remediationRoutes",
-      pluralDisplayName: "remediationRoutes",
+      apiName: "aggregates",
+      displayName: "aggregates",
+      pluralDisplayName: "aggregates",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRemediationRoute,
+    object: objPollenAggregate,
     metadata: {
-      apiName: "originStand",
-      displayName: "originStand",
-      pluralDisplayName: "originStand",
+      apiName: "stand",
+      displayName: "stand",
+      pluralDisplayName: "stand",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "standId",
 });
 
-export const linkRouteHasVerdict = defineLink({
-  apiName: "routeHasVerdict",
+export const linkAssessmentRunCoversStand = defineLink({
+  apiName: "assessmentRunCoversStand",
+  one: {
+    object: objAssessmentRun,
+    metadata: {
+      apiName: "coveredStands",
+      displayName: "coveredStands",
+      pluralDisplayName: "coveredStands",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPollenStand,
+    metadata: {
+      apiName: "assessmentRun",
+      displayName: "assessmentRun",
+      pluralDisplayName: "assessmentRun",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "runId",
+});
+
+export const linkAssessmentRunProposesRoute = defineLink({
+  apiName: "assessmentRunProposesRoute",
+  one: {
+    object: objAssessmentRun,
+    metadata: {
+      apiName: "proposedRoutes",
+      displayName: "proposedRoutes",
+      pluralDisplayName: "proposedRoutes",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRemediationRoute,
+    metadata: {
+      apiName: "assessmentRun",
+      displayName: "assessmentRun",
+      pluralDisplayName: "assessmentRun",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "runId",
+});
+
+export const linkRouteIncludesMethod = defineLink({
+  apiName: "routeIncludesMethod",
+  one: {
+    object: objRemediationRoute,
+    metadata: {
+      apiName: "includedMethods",
+      displayName: "includedMethods",
+      pluralDisplayName: "includedMethods",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRemediationMethod,
+    metadata: {
+      apiName: "route",
+      displayName: "route",
+      pluralDisplayName: "route",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "routeId",
+});
+
+export const linkRouteReceivesVerdict = defineLink({
+  apiName: "routeReceivesVerdict",
   one: {
     object: objRemediationRoute,
     metadata: {
@@ -261,114 +390,72 @@ export const linkRouteHasVerdict = defineLink({
   toMany: {
     object: objRemediationVerdict,
     metadata: {
-      apiName: "assessedRoute",
-      displayName: "assessedRoute",
-      pluralDisplayName: "assessedRoute",
+      apiName: "route",
+      displayName: "route",
+      pluralDisplayName: "route",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "routeId",
 });
 
-export const linkRouteUsesMethod = defineLink({
-  apiName: "routeUsesMethod",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kafunPollenRemediationToRepositoryAnchor",
   one: {
-    object: objRemediationRoute,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "applicableMethods",
-      displayName: "applicableMethods",
-      pluralDisplayName: "applicableMethods",
+      apiName: "kafunPollenRemediationGovernedRecords",
+      displayName: "kafunPollenRemediationGovernedRecords",
+      pluralDisplayName: "kafunPollenRemediationGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRemediationMethod,
-    metadata: {
-      apiName: "primaryMethod",
-      displayName: "primaryMethod",
-      pluralDisplayName: "primaryMethod",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "routeId",
-});
-
-export const linkAggregateCoversStand = defineLink({
-  apiName: "aggregateCoversStand",
-  one: {
     object: objPollenAggregate,
     metadata: {
-      apiName: "coveredStands",
-      displayName: "coveredStands",
-      pluralDisplayName: "coveredStands",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objPollenStand,
-    metadata: {
-      apiName: "sourceAggregate",
-      displayName: "sourceAggregate",
-      pluralDisplayName: "sourceAggregate",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "aggregateId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkRunProducedRoute = defineLink({
-  apiName: "runProducedRoute",
+export const linkToCanonicalParent = defineLink({
+  apiName: "kafunPollenRemediationToCanonicalParent",
   one: {
-    object: objAssessmentRun,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "producedRoutes",
-      displayName: "producedRoutes",
-      pluralDisplayName: "producedRoutes",
+      apiName: "kafunPollenRemediationDomainItems",
+      displayName: "kafunPollenRemediationDomainItems",
+      pluralDisplayName: "kafunPollenRemediationDomainItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRemediationRoute,
+    object: objPollenAggregate,
     metadata: {
-      apiName: "originRun",
-      displayName: "originRun",
-      pluralDisplayName: "originRun",
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "runId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionProposeRemediationRoute = defineCreateObjectAction({
-  objectType: objRemediationRoute,
-  apiName: "propose-remediation-route",
-  displayName: "Propose Remediation Route",
-  description: "Generate a new bounded restoration route proposal for a pollen stand based on current burden data.",
+export const actionRegisterPollenAggregate = defineCreateObjectAction({
+  objectType: objPollenAggregate,
+  apiName: "register-pollen-aggregate",
+  displayName: "Register Pollen Aggregate",
+  description: "Registers a new annual pollen burden measurement at stand level from public monitoring data.",
   status: "active",
   parameterConfiguration: {
-    routeId: reqStr(),
-    routeDescription: reqStr(),
-    estimatedDurationDays: reqInt(),
-    priorityScore: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionIssueRemediationVerdict = defineCreateObjectAction({
-  objectType: objRemediationVerdict,
-  apiName: "issue-remediation-verdict",
-  displayName: "Issue Remediation Verdict",
-  description: "Record an assessment verdict on a proposed remediation route using the remediationVerdict lexicon.",
-  status: "active",
-  parameterConfiguration: {
-    verdictId: reqStr(),
-    verdictLabel: reqStr(),
-    confidence: reqDbl(),
-    rationale: reqStr(),
+    aggregateId: reqStr(),
+    standId: reqStr(),
+    pollenDensityIndex: reqDbl(),
+    measurementYear: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -381,13 +468,51 @@ export const actionStartAssessmentRun = defineCreateObjectAction({
   objectType: objAssessmentRun,
   apiName: "start-assessment-run",
   displayName: "Start Assessment Run",
-  description: "Initiate a new assessment run triggered by a KSE topic event.",
+  description: "Initiates a governed assessment run to evaluate pollen burden across monitored stands.",
   status: "active",
   parameterConfiguration: {
     runId: reqStr(),
-    triggerTopic: reqStr(),
-    status: reqStr(),
+    runStatus: reqStr(),
     startedAt: reqTs(),
+    completedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionProposeRemediationRoute = defineCreateObjectAction({
+  objectType: objRemediationRoute,
+  apiName: "propose-remediation-route",
+  displayName: "Propose Remediation Route",
+  description: "Proposes a bounded restoration route based on assessment findings and approved methods.",
+  status: "active",
+  parameterConfiguration: {
+    routeId: reqStr(),
+    routeDescription: reqStr(),
+    estimatedDurationDays: reqInt(),
+    resourceEstimate: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionIssueRemediationVerdict = defineCreateObjectAction({
+  objectType: objRemediationVerdict,
+  apiName: "issue-remediation-verdict",
+  displayName: "Issue Remediation Verdict",
+  description: "Issues a governance verdict on a proposed remediation route with rationale.",
+  status: "active",
+  parameterConfiguration: {
+    verdictId: reqStr(),
+    verdictOutcome: reqStr(),
+    verdictRationale: reqStr(),
+    issuedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -400,32 +525,13 @@ export const actionCompleteAssessmentRun = defineCreateObjectAction({
   objectType: objAssessmentRun,
   apiName: "complete-assessment-run",
   displayName: "Complete Assessment Run",
-  description: "Mark an assessment run as complete and record the number of routes generated.",
+  description: "Marks an assessment run as completed and finalizes its validation digest.",
   status: "active",
   parameterConfiguration: {
     runId: reqStr(),
-    triggerTopic: reqStr(),
-    status: reqStr(),
+    runStatus: reqStr(),
     startedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRegisterPollenAggregate = defineCreateObjectAction({
-  objectType: objPollenAggregate,
-  apiName: "register-pollen-aggregate",
-  displayName: "Register Pollen Aggregate",
-  description: "Register a new annual pollen aggregate record from the public-aggregates data source.",
-  status: "active",
-  parameterConfiguration: {
-    aggregateId: reqStr(),
-    year: reqInt(),
-    regionalIndex: reqDbl(),
-    sourceLabel: reqStr(),
+    completedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PollenStand } from './PollenStand.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,19 +20,25 @@ import type {
 export namespace PollenAggregate {
   export type PropertyKeys =
     | 'aggregateId'
-    | 'compiledAt'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'dataQualityFlag'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'regionalIndex'
-    | 'sourceLabel'
+    | 'measurementTimestamp'
+    | 'measurementYear'
+    | 'ontologyVerificationState'
+    | 'pollenDensityIndex'
+    | 'repositoryAnchorId'
+    | 'standId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'year';
+    | 'validationDigest';
 
   export interface Links {
-    readonly coveredStands: PollenStand.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly stand: $SingleLinkAccessor<PollenStand>;
   }
 
   export interface Props {
@@ -43,15 +51,21 @@ export namespace PollenAggregate {
     /**
      *   property status: active
      *
-     *   display name: 'CompiledAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly compiledAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DataQualityFlag'
+     */
+    readonly dataQualityFlag: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -73,15 +87,39 @@ export namespace PollenAggregate {
     /**
      *   property status: active
      *
-     *   display name: 'RegionalIndex'
+     *   display name: 'MeasurementTimestamp'
      */
-    readonly regionalIndex: $PropType['double'] | undefined;
+    readonly measurementTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceLabel'
+     *   display name: 'MeasurementYear'
      */
-    readonly sourceLabel: $PropType['string'] | undefined;
+    readonly measurementYear: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PollenDensityIndex'
+     */
+    readonly pollenDensityIndex: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StandId'
+     */
+    readonly standId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,12 +132,6 @@ export namespace PollenAggregate {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Year'
-     */
-    readonly year: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +162,7 @@ export interface PollenAggregate extends $ObjectTypeDefinition {
     strictProps: PollenAggregate.StrictProps;
     requiredProps: 'aggregateId';
     apiName: 'PollenAggregate';
-    description: 'An annual pollen aggregate record sourced from data/public-aggregates for regional analysis.';
+    description: 'Annual pollen burden measurement aggregated at stand level from public data sources.';
     displayName: 'Pollen Aggregate';
     icon: {
       type: 'blueprint';
@@ -139,13 +171,15 @@ export interface PollenAggregate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredStands: $ObjectMetadata.Link<PollenStand, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      stand: $ObjectMetadata.Link<PollenStand, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'aggregateId';
@@ -160,15 +194,21 @@ export interface PollenAggregate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CompiledAt'
+       *   display name: 'CanonicalTargetId'
        */
-      compiledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DataQualityFlag'
+       */
+      dataQualityFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +230,39 @@ export interface PollenAggregate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegionalIndex'
+       *   display name: 'MeasurementTimestamp'
        */
-      regionalIndex: $PropertyDef<'double', 'nullable', 'single'>;
+      measurementTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceLabel'
+       *   display name: 'MeasurementYear'
        */
-      sourceLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      measurementYear: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PollenDensityIndex'
+       */
+      pollenDensityIndex: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StandId'
+       */
+      standId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,12 +275,6 @@ export interface PollenAggregate extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Year'
-       */
-      year: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.PollenAggregate';
     status: 'ACTIVE';
